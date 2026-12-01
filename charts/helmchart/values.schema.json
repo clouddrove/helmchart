@@ -10,6 +10,7 @@
       "secret",
       "configmap",
       "imagePullSecrets",
+      "sidecar",
       "nameOverride",
       "fullnameOverride",
       "pdbMinAvailable",
@@ -84,6 +85,18 @@
         "default": [],
         "title": "The imagePullSecrets Schema",
         "items": {},
+        "examples": [
+            []
+        ]
+      },
+      "sidecar": {
+        "type": "array",
+        "default": [],
+        "title": "The sidecar Schema",
+        "description": "Additional sidecar containers to run in the Deployment pod alongside the main container.",
+        "items": {
+            "type": "object"
+        },
         "examples": [
             []
         ]
