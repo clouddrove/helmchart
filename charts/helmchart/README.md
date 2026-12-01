@@ -24,6 +24,7 @@ A Helm chart for Kubernetes
 | autoscaling.targetCPUUtilizationPercentage | int | `80` | The maximum amount of replicas allowed |
 | configmap.configs.KEY | string | `"value"` |  |
 | configmap.enabled | bool | `true` |  |
+| extraContainers | list | `[]` | Additional sidecar containers to run in the Deployment pod alongside the main container. |
 | fullnameOverride | string | `""` |  |
 | image.pullPolicy | string | `"IfNotPresent"` | The container image repository that should be used.  E.g 'nginx', 'gcr.io/kubernetes-helm/tiller'.        |
 | image.repository | string | `"nginx"` | Image to use for deploying, must support an entrypoint which creates users/databases from appropriate config files |

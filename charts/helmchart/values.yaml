@@ -37,6 +37,15 @@ commands: []
   # - -c
   # - echo "Hello, from CloudDrove!"
 
+extraContainers: []
+  # -- Additional sidecar containers to run in the Deployment pod alongside the main container.
+  # - name: sidecar
+  #   image: busybox:latest
+  #   command: ["/bin/sh", "-c", "sleep infinity"]
+  #   ports:
+  #     - name: sidecar
+  #       containerPort: 9000
+
 secret:
   enabled: false
   existingSecretName: ""

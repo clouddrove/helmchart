@@ -10,6 +10,7 @@
       "secret",
       "configmap",
       "imagePullSecrets",
+      "extraContainers",
       "nameOverride",
       "fullnameOverride",
       "pdbMinAvailable",
@@ -84,6 +85,18 @@
         "default": [],
         "title": "The imagePullSecrets Schema",
         "items": {},
+        "examples": [
+            []
+        ]
+      },
+      "extraContainers": {
+        "type": "array",
+        "default": [],
+        "title": "The extraContainers Schema",
+        "description": "Additional sidecar containers to run in the Deployment pod alongside the main container.",
+        "items": {
+            "type": "object"
+        },
         "examples": [
             []
         ]
