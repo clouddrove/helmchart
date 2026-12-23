@@ -430,6 +430,11 @@ cronJob:
   configmap:
     # -- Turn on and off configmap for CronJob resource.
     enabled: false
+  volume:
+    # -- Turn on and off volumes for CronJob resource.
+    enabled: false
+    volumeMounts: []
+    volumes: []
 
 metrics:
   enabled: false   
@@ -440,6 +445,14 @@ metrics:
     # -- Port number for metrics
   targetPort: 3001 
     # -- Target port for metrics
+  serviceMonitor:
+    # -- Create a ServiceMonitor (needs the Prometheus Operator CRDs)
+    enabled: false
+    labels: {}
+    annotations: {}
+    # -- Namespace of the Service. The release namespace is used if empty
+    targetNamespace: ""
+    endpoints: []
 
 rbac:
   enabled: false

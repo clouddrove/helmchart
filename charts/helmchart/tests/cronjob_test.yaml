@@ -1,0 +1,13 @@
+suite: cronjob
+templates:
+  - templates/cronjob.yaml
+tests:
+  - it: renders without a volume when only the cron job is enabled
+    set:
+      cronJob.enabled: true
+      cronJob.schedule: "0 1 * * *"
+    asserts:
+      - isKind:
+          of: CronJob
+      - notExists:
+          path: spec.jobTemplate.spec.template.spec.volumes
