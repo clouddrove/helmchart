@@ -103,7 +103,7 @@ spec:
             {{- if gt (len .Values.cronJob.volume.volumes) 0 }}
               {{- range .Values.cronJob.volume.volumes }}
             - name: {{ .name }}
-              {{- toYaml . | nindent 10 | trimPrefix "name:" }}
+              {{- omit . "name" | toYaml | nindent 14 }}
               {{- end }}
             {{- else }}
             - name: {{ template "helmchart.fullname" . }}
