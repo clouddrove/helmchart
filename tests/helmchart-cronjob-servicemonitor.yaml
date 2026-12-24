@@ -1,0 +1,23 @@
+cronJob:
+  enabled: true
+  schedule: "0 1 * * *"
+  volume:
+    enabled: true
+    volumeMounts:
+      - name: data
+        mountPath: /data
+      - name: cache
+        mountPath: /cache
+    volumes:
+      - name: data
+        emptyDir: {}
+      - name: cache
+        emptyDir:
+          medium: Memory
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    endpoints:
+      - port: prometheus
