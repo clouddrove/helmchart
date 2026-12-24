@@ -14,7 +14,8 @@
 ```
 ### helmchart
 ```
- - helmchart-1.5.1 (latest)
+ - helmchart-1.5.2 (latest)
+ - helmchart-1.5.1
  - helmchart-1.5.0
  - helmchart-1.4.2
  - helmchart-1.4.1
