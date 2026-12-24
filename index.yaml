@@ -19,10 +19,10 @@ entries:
           email: hello@clouddrove.com
     apiVersion: v2
     appVersion: "1"
-    created: "2026-12-23T13:53:35.588497237Z"
+    created: "2026-12-24T09:38:06.408133698Z"
     description: Keeps Cloudflare DNS records in sync with a dynamic public IP, so
       domains stay reachable on changing connections.
-    digest: 0cdca115a3ecdef8b68dc429d9beb0f98b6fbf35acc753bb3ffe82266292e4cf
+    digest: 65b7374e861f9709332d91056d0482b72e36c09efedfc820d08e136038001628
     home: https://github.com/clouddrove/helmchart
     keywords:
     - helm
@@ -165,10 +165,10 @@ entries:
           email: hello@clouddrove.com
     apiVersion: v2
     appVersion: 2026.9.3
-    created: "2026-12-23T13:53:35.589130853Z"
+    created: "2026-12-24T09:38:06.408779081Z"
     description: Exposes Kubernetes services via a secure outbound-only Cloudflare
       Tunnel — no open ports or public IP required.
-    digest: d7f40485d4c9081b15a2e05574ce99857b7182cf2bbe9440a35b809d78299afa
+    digest: dad22053335a126b910a3441ab057f023854e076bfe09950df32e62ed7342fd0
     home: https://github.com/clouddrove/helmchart
     icon: https://raw.githubusercontent.com/cloudflare/color/refs/heads/master/static/thinking/logo.png
     keywords:
@@ -328,9 +328,9 @@ entries:
           email: hello@clouddrove.com
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-23T13:53:35.589536448Z"
+    created: "2026-12-24T09:38:06.409152535Z"
     description: A chart for cron jobs
-    digest: 4089d568dca48daf74f4e95ecc614decea6945b091e1d330e1c1cec05e7d37b7
+    digest: 882970bf0c685a4e6a52c6acdcd15f78320141cad806de6b55aecec8932e5c35
     home: https://github.com/clouddrove/helmchart
     keywords:
     - cronjob
@@ -361,6 +361,42 @@ entries:
     - https://charts.clouddrove.com/charts/cronjob-1.0.0.tgz
     version: 1.0.0
   helmchart:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
+          description: Artifact Hub metadata annotations
+      artifacthub.io/images: |
+        - name: app
+          image: nginx:latest
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/clouddrove/helmchart
+        - name: support
+          url: https://github.com/clouddrove/helmchart/issues
+      artifacthub.io/maintainers: |
+        - name: CloudDrove
+          email: hello@clouddrove.com
+    apiVersion: v2
+    appVersion: 1.2.1
+    created: "2026-12-24T09:38:06.410260356Z"
+    description: A Helm chart for Kubernetes
+    digest: 9e541056567eb18541b0cb376005db1430fddbd66bffc5ae8409fe85795e9e42
+    home: https://github.com/clouddrove/helmchart
+    icon: https://emojis.slackmojis.com/emojis/images/1643514183/1491/kubernetes.png?1643514183
+    keywords:
+    - helm
+    - chart
+    - k8s
+    - helm-chart
+    maintainers:
+    - email: hello@clouddrove.com
+      name: CloudDrove Inc
+    name: helmchart
+    type: application
+    urls:
+    - https://charts.clouddrove.com/charts/helmchart-1.5.2.tgz
+    version: 1.5.2
   - annotations:
       artifacthub.io/changes: |
         - kind: added
@@ -676,10 +712,10 @@ entries:
           email: hello@clouddrove.com
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-23T13:53:35.59093065Z"
+    created: "2026-12-24T09:38:06.410586117Z"
     description: A Helm chart for syncing 1Password secrets to GitHub organization
       and repository secrets
-    digest: 9e94f3ee4a90a06ec9a62907577dce85dbcf11ad819fd4ef258c570cf0f007a0
+    digest: 4c32ca00c93a915ab1afbc26d61d4014e0fc1a6d563b9461b5fa0579c3559adf
     home: https://github.com/clouddrove/helmchart
     keywords:
     - helm
@@ -799,10 +835,10 @@ entries:
           email: hello@clouddrove.com
     apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-23T13:53:35.591147393Z"
+    created: "2026-12-24T09:38:06.410792078Z"
     description: Per-user namespace RBAC using ServiceAccounts and RoleBindings (no
       SSO).
-    digest: 2c18eb04028759162f2e0d22149c01ea19993dfcd22975df484c3edccd816fcf
+    digest: 62366bd29eae27ac79acd3731b522ec4feed7862705f8a45996725e37629f0d4
     keywords:
     - helm
     - chart
@@ -873,10 +909,10 @@ entries:
           email: hello@clouddrove.com
     apiVersion: v2
     appVersion: 1.0.1
-    created: "2026-12-23T13:53:35.591985665Z"
+    created: "2026-12-24T09:38:06.41159576Z"
     description: Self-hosted status page and uptime monitor for microservices, with
       alerts over Slack, Email, and SMS.
-    digest: f8c335cab184816ebd1a9409c8c1e887867ca1cb6dde96599276dd660b41b9f5
+    digest: 0e44d5ca780c9a19611170bd78f687ef0c938656d3dd52ff24b12358855495e3
     home: https://github.com/clouddrove/vigil
     icon: https://emojis.slackmojis.com/emojis/images/1643514183/1491/kubernetes.png?1643514183
     keywords:
@@ -948,4 +984,4 @@ entries:
     urls:
     - https://charts.clouddrove.com/charts/vigil-1.0.1.tgz
     version: 1.0.1
-generated: "2026-12-23T13:53:35.587358707Z"
+generated: "2026-12-24T09:38:06.407050303Z"
