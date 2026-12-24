@@ -273,9 +273,22 @@ ingress:
           pathType: ImplementationSpecific
   tls: []
 
-cronJob: 
-  enabled: false
-  schedule: ""
+cronJob:
+  enabled: true
+  schedule: "0 1 * * *"
+  volume:
+    enabled: true
+    volumeMounts:
+      - name: data
+        mountPath: /data
+      - name: cache
+        mountPath: /cache
+    volumes:
+      - name: data
+        emptyDir: {}
+      - name: cache
+        emptyDir:
+          medium: Memory
   startingDeadlineSeconds: 3600
   concurrencyPolicy: Forbid
   failedJobsHistoryLimit: 3
@@ -290,7 +303,11 @@ cronJob:
     enabled: false
 
 metrics:
-  enabled: false   
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    endpoints:
+      - port: http
   portName: "prometheus" 
   port: 3001     
   targetPort: 3001 

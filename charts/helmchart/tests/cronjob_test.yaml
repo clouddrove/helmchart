@@ -11,3 +11,27 @@ tests:
           of: CronJob
       - notExists:
           path: spec.jobTemplate.spec.template.spec.volumes
+  - it: renders the volumes of the cron job
+    set:
+      cronJob.enabled: true
+      cronJob.schedule: "0 1 * * *"
+      cronJob.volume:
+        enabled: true
+        volumeMounts:
+          - name: data
+            mountPath: /data
+        volumes:
+          - name: data
+            emptyDir: {}
+          - name: config
+            configMap:
+              name: my-config
+    asserts:
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          value:
+            - name: data
+              emptyDir: {}
+            - name: config
+              configMap:
+                name: my-config
