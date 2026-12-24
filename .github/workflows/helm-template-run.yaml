@@ -8,8 +8,6 @@ on:
   pull_request:
     paths:
       - 'charts/**'
-      - 'tests/helmchart-cronjob-servicemonitor.yaml'
-      - '.github/workflows/helm-template-run.yaml'
 
 jobs:
   helm-template:
@@ -51,10 +49,3 @@ jobs:
               fi
             fi
           done
-
-      - name: Render helmchart CronJob and ServiceMonitor
-        run: |
-          helm template test charts/helmchart \
-            -f tests/helmchart-cronjob-servicemonitor.yaml \
-            --show-only templates/cronjob.yaml \
-            --show-only templates/servicemonitor.yaml

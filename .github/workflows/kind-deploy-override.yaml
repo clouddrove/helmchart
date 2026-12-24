@@ -38,6 +38,12 @@ jobs:
             chart_name=$(basename "$chart")
             override="$chart/config/override-values.yaml"
 
+            extra_args=()
+            if [ "$chart_name" = "helmchart" ]; then
+                # The stock KIND cluster lacks the Prometheus Operator CRDs.
+                extra_args+=(--set metrics.serviceMonitor.enabled=false)
+            fi
+
             if [ -f "$chart/Chart.yaml" ] && [ -f "$override" ]; then
                 echo "::group::Deploy override - $chart_name"
                 echo -e "${BLUE}==================================================${NC}"
@@ -46,14 +52,14 @@ jobs:
 
                 echo -e "${YELLOW}▶ Helm deploy (--debug)${NC}"
                 helm upgrade --install "$chart_name" "$chart" \
-                -f "$override" \
+                -f "$override" "${extra_args[@]}" \
                 --namespace "$chart_name" \
                 --create-namespace \
                 --debug 2>&1 | tee /tmp/helm-${chart_name}.log
 
                 echo -e "${YELLOW}▶ Kubernetes objects (rendered by Helm)${NC}"
                 helm upgrade --install "$chart_name" "$chart" \
-                -f "$override" \
+                -f "$override" "${extra_args[@]}" \
                 --namespace "$chart_name" \
                 --create-namespace \
                 --dry-run --debug 2>&1 | grep "^kind:" | sed 's/kind:/Kind:/'
